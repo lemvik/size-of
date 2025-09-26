@@ -299,11 +299,27 @@ impl_tuple! {
 impl_function_ptrs! {
     "C",
     "Rust",
-    "aapcs",
-    "cdecl",
-    "win64",
-    "sysv64",
     "system",
+}
+
+#[cfg(any(target_arch = "arm", target_arch = "arm64ec"))]
+impl_function_ptrs! {
+    "aapcs"
+}
+
+#[cfg(all(target_arch = "x86", target_os = "linux"))]
+impl_function_ptrs! {
+    "cdecl"
+}
+
+#[cfg(all(target_arch = "x86_64", target_os = "linux"))]
+impl_function_ptrs! {
+    "sysv64"
+}
+
+#[cfg(target_os = "windows")]
+impl_function_ptrs! {
+    "win64",
     "stdcall",
     "fastcall",
 }
